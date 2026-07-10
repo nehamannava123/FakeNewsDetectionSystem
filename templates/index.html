@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI News Verification System</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📰 AI News Verification System</h1>
+
+<form action="/predict" method="POST">
+
+<textarea
+name="news"
+placeholder="Paste headline or complete news article here..."
+required></textarea>
+
+<button type="submit">
+Verify News
+</button>
+
+</form>
+
+{% if result %}
+
+<div class="result"
+style="border-left:8px solid {{ color }}">
+
+<h2>Status: {{ result }}</h2>
+
+<p>
+Articles Found:
+{{ count }}
+</p>
+
+<p>
+Search Keywords:
+{{ query }}
+</p>
+
+</div>
+
+{% endif %}
+
+{% if articles %}
+
+<h2 class="heading">
+Related Articles
+</h2>
+
+{% for article in articles %}
+
+<div class="article">
+
+<h3>
+{{ article.title }}
+</h3>
+
+<p>
+{{ article.description }}
+</p>
+
+<a href="{{ article.url }}"
+target="_blank">
+Read Full Article
+</a>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
